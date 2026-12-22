@@ -338,7 +338,8 @@
         }
 
         deals = await response.json();
-        render(deals);
+        searchInput.value = new URLSearchParams(location.search).get("search") || "";
+        searchForm.requestSubmit();
       } catch (error) {
         console.error(error);
         grid.innerHTML = "";
@@ -357,11 +358,16 @@
         return;
       }
 
-      const filtered = deals.filter(deal =>
-        String(deal.title_en || "").toLowerCase().includes(query) ||
-        String(deal.title_ar || "").toLowerCase().includes(query) ||
-        String(deal.store || "").toLowerCase().includes(query)
-      );
+      const normalize = text => String(text || "").toLowerCase()
+        .replace(/[\u064B-\u065F\u0640]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
+      const words = normalize(query).split(/\s+/);
+      const filtered = deals.filter(deal => {
+        const text = normalize(`${deal.title_ar || ""} ${deal.title_en || ""} ${deal.store || ""}`);
+        return words.every(word => text.includes(word));
+      });
 
       render(filtered);
     });
