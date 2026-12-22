@@ -202,7 +202,7 @@
     const filters = window.NOVA_CATEGORY_FILTERS || null;
 
     try {
-        const response = await fetch("../data/deals.json", { cache: "no-store" });
+        const response = await fetch("../data/approved.json", { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const allDeals = await response.json();
