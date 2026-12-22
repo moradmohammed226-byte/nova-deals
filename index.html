@@ -257,11 +257,16 @@
     if (!grid) return;
 
     try {
-        const response = await fetch("data/deals.json", { cache: "no-store" });
+        const response = await fetch("data/approved.json", { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const deals = await response.json();
         grid.innerHTML = "";
+
+        if (!deals.length) {
+            grid.textContent = "لا توجد عروض حالياً";
+            return;
+        }
 
         deals.slice(0, 6).forEach(deal => {
             const card = document.createElement("article");
@@ -302,7 +307,7 @@
 
             const info = document.createElement("div");
 
-            if (deal.discount != null) {
+            if (deal.discount > 0) {
                 const small = document.createElement("small");
                 small.textContent = "خصم";
                 const strong = document.createElement("strong");
