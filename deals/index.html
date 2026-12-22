@@ -289,7 +289,7 @@
 
         const title = document.createElement("h2");
         title.className = "deal-title";
-        title.textContent = deal.title_en || deal.title_ar || "منتج";
+        title.textContent = deal.title_ar || deal.title_en || "منتج";
         title.dir = /[\u0600-\u06FF]/.test(title.textContent) ? "rtl" : "ltr";
 
         const store = document.createElement("div");
@@ -331,7 +331,7 @@
 
     async function loadDeals() {
       try {
-        const response = await fetch("../data/deals.json", { cache: "no-store" });
+        const response = await fetch("../data/approved.json", { cache: "no-store" });
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
